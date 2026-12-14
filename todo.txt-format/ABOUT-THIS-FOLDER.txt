@@ -1,0 +1,7 @@
+This folder is an unchanged copy of the todo.txt format description from
+https://github.com/todotxt/todo.txt (commit 1d90c086533a2574f6039a756ada760ec672a53e),
+by Gina Trapani and the todo.txt contributors.
+
+It is licensed under the GNU General Public License version 3 (see LICENSE
+in this folder), not under u2do's CC0 license. It is included here only as
+reference, next to u2do, and is not part of the u2do desk or app.

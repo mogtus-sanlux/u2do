@@ -1,0 +1,9 @@
+:~  title+'u2do'
+    info+'Urbit to-do. Follows todotxt.com. 0.7.2'
+    color+0x65.a43c
+    image+'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjNjVBNDNDIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyNCI+CjxyZWN0IHg9IjkyIiB5PSIxNzIiIHdpZHRoPSIxNjgiIGhlaWdodD0iMTY4IiByeD0iMTQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTI4LDI1OCAxNjQsMjk0IDIyNiwyMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzMyIDE5NiBWMjYwIEE0NCA0NCAwIDAgMCA0MjAgMjYwIE00MjAgMTk2IFYzMTYiLz4KPC9nPgo8L3N2Zz4K'
+    site+/apps/u2do
+    version+[0 7 2]
+    website+'https://github.com/mogtus-sanlux/u2do'
+    license+'CC0-1.0'
+==

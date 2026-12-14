@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no, url=no">
+<title>u2do</title>
+<link id="icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjNjVBNDNDIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyNCI+CjxyZWN0IHg9IjkyIiB5PSIxNzIiIHdpZHRoPSIxNjgiIGhlaWdodD0iMTY4IiByeD0iMTQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTI4LDI1OCAxNjQsMjk0IDIyNiwyMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzMyIDE5NiBWMjYwIEE0NCA0NCAwIDAgMCA0MjAgMjYwIE00MjAgMTk2IFYzMTYiLz4KPC9nPgo8L3N2Zz4K">
+<style>
+:root { --fg:#222; --bg:#fff; --mute:#888; --line:#e4e4e4; --chip:#eef2f7; --accent:#2d6cdf; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6e6e6; --bg:#161616; --mute:#888; --line:#2c2c2c; --chip:#25303d; --accent:#6ea0ff; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.4 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+main { max-width:42rem; margin:0 auto; padding:.6rem .75rem 2rem; }
+header { display:flex; align-items:center; gap:.35rem; }
+header .btn, header button { min-height:2.25rem; padding:0 .6rem; font-size:.9rem; }
+header #aboutBtn { padding:0 .5rem; color:var(--mute); }
+h1 { font-size:1.25rem; margin:0 auto 0 0; display:flex; align-items:center; gap:.4rem; }
+h1 img { width:1.6rem; height:1.6rem; border-radius:.35rem; }
+button, .btn, input, select, textarea { font:inherit; color:inherit; }
+button, .btn { min-height:2.5rem; padding:0 .8rem; border:1px solid var(--line); border-radius:.5rem;
+  background:var(--bg); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+input[type=text], select, textarea { min-height:2.5rem; padding:.4rem .6rem;
+  border:1px solid var(--line); border-radius:.5rem; background:var(--bg); width:100%; }
+form, .row { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0; align-items:center; }
+.row select { width:auto; }
+#find { flex:1; width:auto; min-width:8rem; }
+form input { flex:1; width:auto; }
+form input[type=text] { flex:1 1 15rem; }
+label { white-space:nowrap; }
+#tags { display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0; }
+.chip { border:0; border-radius:1rem; background:var(--chip); padding:.1rem .55rem; min-height:1.8rem; font-size:.9rem; }
+.chip.on { background:var(--accent); color:#fff; }
+@media (max-width:30rem) { .row select, .row label { flex:1; } #find { flex-basis:100%; } }
+ul { list-style:none; margin:0; padding:0; }
+li { display:flex; gap:.6rem; align-items:flex-start; padding:.55rem 0; border-bottom:1px solid var(--line); }
+li input[type=checkbox] { width:1.4rem; height:1.4rem; margin:.1rem 0 0; flex:none; accent-color:#65A43C; }
+.txt { flex:1; word-break:break-word; cursor:text; }
+.txt .chip { min-height:0; padding:0 .45rem; margin:0 .1rem; }
+.pri { font-weight:700; color:var(--accent); }
+.due { color:var(--mute); font-size:.9rem; white-space:nowrap; }
+.due.today { color:#b7791f; font-weight:600; }
+.due.late { color:#c33; font-weight:600; }
+.date { color:var(--mute); font-size:.9rem; }
+.done .txt { color:var(--mute); text-decoration:line-through; }
+.del { border:0; color:var(--mute); min-height:2rem; min-width:2rem; padding:0; justify-content:center; }
+li form { flex:1; margin:0; }
+textarea { min-height:60vh; font-family:ui-monospace, monospace; font-size:.9rem; }
+#about { border:1px solid var(--line); border-radius:.5rem; padding:.2rem .8rem .6rem; margin:.5rem 0; }
+#about p, #about pre { margin:.45rem 0; }
+#about a { color:var(--accent); }
+#about h2 { font-size:1rem; margin:.8rem 0 .2rem; }
+#about pre { white-space:pre-wrap; font:.8rem/1.35 ui-monospace, monospace; color:var(--mute); }
+summary { cursor:pointer; min-height:2rem; }
+#msg { color:var(--mute); font-size:.9rem; min-height:1.2rem; }
+#msg.err { color:#c33; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><img id="logo" alt="">u2do</h1>
+  <button id="rawBtn" type="button">Text</button>
+  <label class="btn">Import<input id="file" type="file" accept=".txt,text/plain" hidden></label>
+  <a class="btn" href="/apps/u2do/todo.txt" download="todo.txt">Export</a>
+  <button id="aboutBtn" type="button">About</button>
+</header>
+<section id="about" hidden>
+  <h2>u2do</h2>
+  <p class="date">version <span id="ver"></span> · <span id="verDate"></span></p>
+  <p>urbit to-do.</p>
+  <p>u2do follows the todo.txt format by Gina Trapani (<a href="https://todotxt.com" target="_blank" rel="noopener">todotxt.com</a>). Adds due date and the ability to delete a task.</p>
+  <p>Prompts by ~mogtus-sanlux, code by Grok Bot.</p>
+  <h2>Public Domain</h2>
+  <p>To the extent possible under law, the author has dedicated all copyright and related rights in u2do to the public domain worldwide, under the CC0 1.0 Universal dedication. Anyone may copy, change and share it, without asking, including for commercial use.</p>
+  <p>No warranty. u2do is provided "as is", without warranty of any kind, express or implied.</p>
+  <details>
+    <summary>Other software included</summary>
+    <p>The ship side uses standard Urbit files, unchanged: default-agent, dbug, server, skeleton and the marks bill, hoon, html, kelvin, mime, noun, txt and txt-diff (from urbit/urbit, release 408k-2), and docket and the docket-0 mark (from tloncorp/landscape; they began in urbit/urbit). They are under the MIT License, which lets them be included as long as this notice is kept:</p>
+<pre>The MIT License (MIT)
+
+Copyright (c) 2015 Urbit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+    <p>The page uses no other software, fonts or pictures from anywhere else.</p>
+  </details>
+</section>
+<div id="msg"></div>
+
+<section id="listView">
+  <form id="addForm">
+    <input id="addText" type="text" placeholder="(A) Call Mom +Family @phone due:YYYY-MM-DD" enterkeyhint="done">
+    <button>Add</button>
+  </form>
+  <div class="row">
+    <input id="find" type="text" placeholder="Find">
+    <select id="sort"><option value="az">a-z</option><option value="due">due</option></select>
+    <label><input id="hideDone" type="checkbox"> Hide done</label>
+  </div>
+  <div id="tags"></div>
+  <ul id="list"></ul>
+</section>
+
+<section id="rawView" hidden>
+  <p class="date">Your whole todo.txt. Edit or paste, then Save. One line is one task.</p>
+  <textarea id="raw"></textarea>
+  <div class="row"><button id="rawSave" type="button">Save</button><button id="rawCancel" type="button">Cancel</button></div>
+</section>
+</main>
+
+<script>
+const VERSION = '0.7.2', DATE = '2026-12-14';  // keep VERSION the same as version+ and the version in info+ in desk.docket-0, and line 2 of README.md
+const URL_TXT = '/apps/u2do/todo.txt', URL_SET = '/apps/u2do/settings';
+const $ = id => document.getElementById(id);
+let lines = [];        // the file, one string per line
+let loaded = null;     // the file exactly as last read from / written to the ship
+let editing = -1;      // index of the line being edited
+let filters = new Set();
+let ends = [];         // the line break after each line, exactly as found ('' if the last line has none)
+let bom = '', eol = '\n';
+// plain text only: no spellcheck, autocorrect, capitals or autofill, anywhere
+for (const e of document.querySelectorAll('input, textarea')) plainInput(e);
+function plainInput(e) {
+  e.spellcheck = false;
+  for (const [k, v] of [['autocorrect', 'off'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['translate', 'no']]) e.setAttribute(k, v);
+}
+let queue = Promise.resolve();
+
+// --- the file ---
+// The file is read and written as it is. Each line keeps its own line break
+// (\n or \r\n), and a byte order mark and a missing last line break are kept,
+// so lines you don't change stay byte for byte the same.
+function setFile(text) {
+  bom = text.startsWith('\uFEFF') ? '\uFEFF' : '';
+  const parts = text.slice(bom.length).split(/(\r?\n)/);
+  lines = []; ends = [];
+  for (let i = 0; i < parts.length; i += 2) { lines.push(parts[i]); ends.push(parts[i + 1] || ''); }
+  if (lines[lines.length - 1] === '' && ends[ends.length - 1] === '') { lines.pop(); ends.pop(); }
+  eol = ends.filter(Boolean).pop() || '\n';
+}
+function toText() { return bom + lines.map((l, i) => l + ends[i]).join(''); }
+function addLine(v) {
+  const n = lines.length, open = n && ends[n - 1] === '';
+  if (open) ends[n - 1] = eol;
+  lines.push(v); ends.push(open ? '' : eol);
+}
+function deleteLine(i) {
+  const last = ends[i] === '';
+  lines.splice(i, 1); ends.splice(i, 1);
+  if (last && lines.length) ends[lines.length - 1] = '';
+}
+// lines typed in the Text box: every line gets the file's line break
+function setLines(t) {
+  const open = lines.length && ends[ends.length - 1] === '';
+  if (t.endsWith('\n')) t = t.slice(0, -1);
+  lines = t === '' ? [] : t.split(/\r?\n/);
+  ends = lines.map(() => eol);
+  if (open && lines.length) ends[lines.length - 1] = '';
+}
+function msg(text, err) { $('msg').textContent = text || ''; $('msg').className = err ? 'err' : ''; }
+
+async function fetchText() {
+  const r = await fetch(URL_TXT, { cache: 'no-store' });
+  const type = r.headers.get('content-type') || '';
+  if (r.redirected || !type.startsWith('text/plain')) { location.reload(); throw new Error('please log in'); }
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(await r.arrayBuffer());  // keeps a byte order mark
+}
+async function load() {
+  try { loaded = await fetchText(); setFile(loaded); render(); msg(''); }
+  catch (e) { msg('Could not load: ' + e.message, true); }
+}
+// settings live on the ship, not in the browser
+async function loadSettings() {
+  try {
+    const s = await (await fetch(URL_SET, { cache: 'no-store' })).json();
+    $('sort').value = s.sort === 'due' ? 'due' : 'az';  // old values (file, pri, date) fall back to a-z
+    $('hideDone').checked = !!s.hideDone;
+    filters = new Set(Array.isArray(s.filters) ? s.filters : []);
+  } catch (e) { /* defaults */ }
+}
+function saveSettings() {
+  const s = { sort: $('sort').value, hideDone: $('hideDone').checked, filters: [...filters] };
+  fetch(URL_SET, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) })
+    .then(r => { if (r.redirected || !r.ok) msg('Settings not saved', true); })
+    .catch(() => msg('Settings not saved', true));
+}
+// write the file back; refuse if it changed elsewhere since we read it
+function save() { queue = queue.then(doSave); return queue; }
+async function doSave() {
+  const text = toText();
+  msg('Saving…');
+  try {
+    const now = await fetchText();
+    if (now !== loaded) {
+      loaded = now; setFile(now); render();
+      msg('Changed on another device. Reloaded it; please make your change again.', true);
+      return;
+    }
+    const r = await fetch(URL_TXT, { method: 'PUT', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: text });
+    if (r.redirected || !r.ok) throw new Error(r.redirected ? 'please log in' : 'HTTP ' + r.status);
+    loaded = text; msg('Saved');
+  } catch (e) { msg('Not saved: ' + e.message, true); }
+}
+
+// --- todo.txt rules ---
+function today() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+const isDone = l => l.startsWith('x ');
+const priOf = l => (l.match(/^\(([A-Z])\) /) || [])[1] || '';
+// due:YYYY-MM-DD (todo.txt key:value). Only a real calendar date counts.
+const realDate = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false; const t = new Date(d + 'T00:00:00Z'); return !isNaN(t) && t.toISOString().slice(0, 10) === d; };
+function dueOf(l) { const re = /(?:^|\s)due:(\S+)/g; let m; while ((m = re.exec(l))) if (realDate(m[1])) return m[1]; return ''; }
+const tagsOf = l => (l.match(/(^|\s)[+@]\S+/g) || []).map(s => s.trim());
+// new task: creation date goes after the priority, if there is none yet
+function newTask(v) {
+  if (isDone(v)) return v;
+  const m = v.match(/^(\([A-Z]\) )?(.*)$/);
+  if (/^\d{4}-\d{2}-\d{2} /.test(m[2])) return v;
+  return (m[1] || '') + today() + ' ' + m[2];
+}
+// done: "x <completion date> " in front; the priority is kept as pri:X
+function complete(l) {
+  const p = priOf(l);
+  return p ? 'x ' + today() + ' ' + l.slice(4) + ' pri:' + p : 'x ' + today() + ' ' + l;
+}
+function uncomplete(l) {
+  let s = l.replace(/^x (\d{4}-\d{2}-\d{2} )?/, '');
+  const m = s.match(/ pri:([A-Z])(?=\s|$)/);
+  if (m) s = '(' + m[1] + ') ' + s.replace(m[0], '');
+  return s;
+}
+
+// --- view ---
+function shown() {
+  const q = $('find').value.toLowerCase();
+  let items = lines.map((l, i) => ({ l, i })).filter(({ l }) =>
+    l.trim() !== '' &&
+    !($('hideDone').checked && isDone(l)) &&
+    (!q || l.toLowerCase().includes(q)) &&
+    [...filters].every(f => tagsOf(l).includes(f)));
+  const coll = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+  if ($('sort').value === 'due') {
+    // soonest due first, then a-z on the whole line; no/invalid due after, also a-z
+    items.sort((a, b) => {
+      const da = dueOf(a.l), db = dueOf(b.l);
+      return (!da - !db) || (da < db ? -1 : da > db ? 1 : 0) || coll.compare(a.l, b.l) || a.i - b.i;
+    });
+  } else {
+    // a-z (the default): alphanumeric on the whole line, numbers by value, capitals ignored
+    items.sort((a, b) => coll.compare(a.l, b.l) || a.i - b.i);
+  }
+  return items;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function chip(t) { const b = el('button', 'chip' + (filters.has(t) ? ' on' : ''), t); b.type = 'button'; b.dataset.tag = t; return b; }
+
+function render() {
+  // tags of the tasks that can be shown; an active filter always stays, so it can be turned off
+  const hide = $('hideDone').checked;
+  const all = [...new Set([...lines.filter(l => !(hide && isDone(l))).flatMap(tagsOf), ...filters])].sort();
+  $('tags').replaceChildren(...all.map(chip));
+  const list = $('list');
+  list.replaceChildren(...shown().map(({ l, i }) => {
+    const li = el('li', isDone(l) ? 'done' : '');
+    li.dataset.i = i;
+    if (i === editing) {
+      const f = el('form', 'edit'), inp = el('input'), ok = el('button', '', 'Save'), no = el('button', 'cancel', 'Cancel');
+      inp.type = 'text'; inp.value = l; inp.enterKeyHint = 'done'; no.type = 'button'; plainInput(inp);
+      f.append(inp, ok, no); li.append(f);
+      setTimeout(() => inp.focus());
+      return li;
+    }
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = isDone(l);
+    const txt = el('span', 'txt');
+    l.split(/(\s+)/).forEach((w, n) => {
+      if (/^[+@]\S/.test(w)) txt.append(chip(w));
+      else if (n === 0 && /^\([A-Z]\)$/.test(w)) txt.append(el('span', 'pri', w));
+      else if (/^\d{4}-\d{2}-\d{2}$/.test(w)) txt.append(el('span', 'date', w));
+      else if (/^due:/.test(w) && realDate(w.slice(4))) {
+        const d = w.slice(4), t = today();
+        txt.append(el('span', 'due' + (isDone(l) ? '' : d < t ? ' late' : d === t ? ' today' : ''), w));
+      }
+      else txt.append(w);
+    });
+    const del = el('button', 'del', '✕'); del.type = 'button'; del.title = 'Delete';
+    li.append(cb, txt, del);
+    return li;
+  }));
+  if (!list.children.length) list.append(el('li', 'date', lines.length ? 'Nothing matches.' : 'No tasks yet. Add one above.'));
+}
+
+// --- actions ---
+$('addForm').onsubmit = e => {
+  e.preventDefault();
+  const v = $('addText').value.trim();
+  if (!v) return;
+  addLine(newTask(v)); $('addText').value = '';
+  render(); save();
+};
+$('list').addEventListener('click', e => {
+  const li = e.target.closest('li[data-i]'); if (!li) return;
+  const i = +li.dataset.i;
+  if (e.target.dataset.tag) { toggle(e.target.dataset.tag); return; }
+  if (e.target.type === 'checkbox') {
+    lines[i] = isDone(lines[i]) ? uncomplete(lines[i]) : complete(lines[i]);
+    render(); save();
+  } else if (e.target.classList.contains('del')) {
+    if (confirm('Delete this task?\n\n' + lines[i])) { deleteLine(i); render(); save(); }
+  } else if (e.target.classList.contains('cancel')) {
+    editing = -1; render();
+  } else if (e.target.closest('.txt')) {
+    editing = i; render();
+  }
+});
+$('list').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = e.target.querySelector('input').value.trim();
+  const i = editing;
+  editing = -1;
+  if (v === '') { if (confirm('Delete this task?')) deleteLine(i); else { render(); return; } }
+  else if (v !== lines[i]) lines[i] = v;
+  render(); save();
+});
+$('list').addEventListener('keydown', e => { if (e.key === 'Escape') { editing = -1; render(); } });
+function toggle(t) { filters.has(t) ? filters.delete(t) : filters.add(t); render(); saveSettings(); }
+$('tags').onclick = e => { if (e.target.dataset.tag) toggle(e.target.dataset.tag); };
+$('find').oninput = render;
+$('sort').onchange = $('hideDone').onchange = () => { render(); saveSettings(); };
+
+// whole file as text: edit, paste in
+function showRaw(on) { $('rawView').hidden = !on; $('listView').hidden = on; $('rawBtn').hidden = on; }
+$('rawBtn').onclick = () => { $('raw').value = lines.length ? lines.join('\n') + '\n' : ''; showRaw(true); };
+$('rawCancel').onclick = () => showRaw(false);
+$('rawSave').onclick = () => { setLines($('raw').value); showRaw(false); render(); save(); };
+// import a todo.txt file: it replaces the list, stored byte for byte as it is
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const n = (await f.text()).split(/\r?\n/).filter((l, i, a) => l !== '' || i < a.length - 1).length;
+  if (!confirm('Replace your list with ' + f.name + ' (' + n + ' lines)?')) return;
+  queue = queue.then(async () => {
+    msg('Saving…');
+    try {
+      const r = await fetch(URL_TXT, { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: f });
+      if (r.redirected || !r.ok) throw new Error(r.redirected ? 'please log in' : 'HTTP ' + r.status);
+      loaded = await fetchText(); setFile(loaded); editing = -1; render(); msg('Imported');
+    } catch (e) { msg('Not imported: ' + e.message, true); }
+  });
+};
+$('logo').src = $('icon').href;
+$('ver').textContent = VERSION; $('verDate').textContent = DATE;
+$('aboutBtn').onclick = () => { $('about').hidden = !$('about').hidden; };
+// pick up changes made on another device
+document.addEventListener('visibilitychange', () => { if (!document.hidden && editing < 0 && $('rawView').hidden) load(); });
+loadSettings().then(load);
+</script>
+</body>
+</html>

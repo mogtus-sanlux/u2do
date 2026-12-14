@@ -1,0 +1,20 @@
+(A) 2026-11-16 Fix the wobbly kitchen chair +House @tools due:2026-11-22
+(A) 2026-11-17 Send rent check @desk due:2026-12-01
+(A) 2026-11-18 Ask the vet about Biscuit's shots @phone +Pets
+(B) 2026-11-10 Sweep leaves off the back porch +Yard @outside
+(B) 2026-11-12 Copy phone photos to the backup drive @computer
+(B) 2026-11-14 Find a recipe for squash soup +Cooking @kitchen
+(B) 2026-11-15 Write thank-you note to the neighbors @desk due:2026-11-25
+(C) 2026-11-08 Oil the bike chain +Bike @garage
+(C) 2026-11-11 Label the spice jars +Cooking @kitchen
+(C) 2026-11-13 Drop off old coats at the donation bin @town due:2026-11-28
+2026-11-09 Get stamps at the post office @town
+2026-11-12 Check tire pressure +Bike @garage
+2026-11-14 Clear out the junk drawer +House
+2026-11-16 Look up hours for the hardware store @computer
+2026-11-17 Plant garlic before the ground freezes +Yard @outside
+Try a new walking route
+Learn three chords on the ukulele +Music
+x 2026-11-11 2026-11-06 Wash the dog bed +Pets @house
+x 2026-11-13 2026-11-07 Return the borrowed ladder @town pri:B
+x 2026-11-15 2026-11-10 Tune the ukulele +Music
